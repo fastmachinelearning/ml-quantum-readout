@@ -1,0 +1,12 @@
+# Pinned environment of the reference run (2026-12-05, AlmaLinux 9.4, x86-64, gcc 11.4.1).
+#   conda env create -f environment.yml && conda activate qrbench
+#   pip install -e .
+# Versions are those of the upstream ml4qick-env the reference results were produced with.
+name: qrbench
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10.14
+  - pip
+  - pip:
+      - -r requirements.txt

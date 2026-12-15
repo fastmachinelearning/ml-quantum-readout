@@ -1,0 +1,136 @@
+# MLCommons Science Benchmarks Ontology rubric (arXiv:2511.05614, Section III): self-score.
+# Run: python <benchmark-builder>/scripts/score_benchmark.py rubric.yaml --out SCORE_REPORT.md
+
+benchmark_name: "ML qubit readout (qrbench, QICK ZCU216)"
+scored_date: "2026-12-05"
+notes: >
+  2026-12-05 first score. Caveats that do not flip an item: (1) the Keras golden-test
+  tolerance was measured on one CPU type only; (2) all entries are within 1 s.e. on test
+  (README known limitations 1); (3) upstream fastmachinelearning/ml-quantum-readout has no
+  LICENSE file, yet the architecture and hls4ml config are reproduced from it. Clear the
+  relicensing with the upstream authors before publishing under Apache-2.0. Items false
+  today because of state, not design: package not yet public (code_available,
+  publicly_available); hardware metrics not yet evaluated because the local Vivado 2020.1
+  lacks xczu49dr (metrics_evaluated). Re-read every evidence string when those change.
+
+software_environment:
+  - id: code_available
+    description: "The code is available to reproduce the baseline reference solution."
+    met: false
+    evidence: "Complete code exists locally (src/qrbench, scripts/) but the package is not pushed to a public repository; CITATION.cff has no repository-code. Upstream notebooks are public but are not this package."
+  - id: code_complete
+    description: "The provided code is complete."
+    met: true
+    evidence: "fetch_data -> train (bit-identical reference retraining, baselines) -> predict (4 models) -> hw build/report -> score_all.sh -> report; scripts/run_reference.sh runs it end to end (docs/VALIDATION.md section 7)."
+  - id: code_documented
+    description: "The code itself is well documented."
+    met: true
+    evidence: "Every module and script has a docstring stating its CLI, inputs, outputs and upstream provenance (e.g. src/qrbench/data.py, hw.py, score.py); reference_solution/README.md maps models to code."
+  - id: code_runs_unmodified
+    description: "The code does not require any modifications to run."
+    met: true
+    evidence: "run_reference.sh --no-hw, score_all.sh and pytest (27/27) ran unmodified on 2026-12-05. Paths come from env vars in scripts/env.sh. The hardware build is blocked by the local Vivado device install, not by the code."
+  - id: env_specified
+    description: "The environment is either containerized, or environment details and setup instructions are provided."
+    met: true
+    evidence: "environment.yml + requirements.txt with exact versions (hls4ml pinned to commit fdd9304); README Quick start and section 5; Vivado 2020.1 path in scripts/env.sh."
+
+problem_specification:
+  - id: constraints_provided
+    description: "System constraints (power, latency, throughput, etc.) are provided."
+    met: true
+    evidence: "README section 1: software track states no constraints; hardware track fixes part xczu49dr-ffvf1760-2-e, 3.225 ns clock, Vivado 2020.1, hls4ml Vivado backend io_parallel, HLS timing met; enforced in qrbench/hw.py hardware_entry()."
+  - id: task_clear
+    description: "The benchmark task is clear."
+    met: true
+    evidence: "README section 1: binary classification of the prepared state from one raw I/Q readout trace."
+  - id: dataset_format_specified
+    description: "The dataset format is clearly specified."
+    met: true
+    evidence: "data/SCHEMA.md: files, dtypes, shapes, md5, I/Q interleaving, row-order layout, derived fields."
+  - id: inputs_specified
+    description: "The task inputs are clearly specified."
+    met: true
+    evidence: "README section 1 + data/SCHEMA.md 'Valid model inputs': 1540 raw ADC counts; IDs/row order explicitly forbidden as inputs; any window allowed."
+  - id: outputs_specified
+    description: "The task outputs are clearly specified."
+    met: true
+    evidence: "README section 1, SUBMISSION.md: CSV sample_id,label in {0,1} for every sample of val and test; validated in qrbench/score.py validate()."
+
+dataset:
+  fair:
+    - id: findable
+      description: "Each instance is uniquely identified and documented (Findable)."
+      met: true
+      evidence: "Dataset DOI 10.5281/zenodo.14427490; every shot has a unique sample_id <file>-<row> plus block/state/shot (data/SCHEMA.md; tests/test_data.py checks uniqueness over all 1,000,000)."
+    - id: accessible
+      description: "Access is provided through persistent, open protocols (Accessible)."
+      met: true
+      evidence: "Zenodo record over HTTPS/REST, CC-BY-4.0, no login; scripts/fetch_data.py downloads and md5-checks."
+    - id: interoperable
+      description: "Formats and metadata follow community standards (Interoperable)."
+      met: false
+      evidence: "Data are .npy arrays (an open, widely used array format), but there is no standard machine-readable metadata (no Croissant/JSON-LD; the Zenodo record has no description of the arrays). Field semantics exist only in data/SCHEMA.md."
+    - id: reusable
+      description: "Versioning with associated preprocessing scripts enables full reproducibility (Reusable)."
+      met: true
+      evidence: "Versioned Zenodo record with pinned md5s (qrbench.data.FILES) and revision recorded by fetch_data.py; benchmark preprocessing (windowing, splits) is code in qrbench/data.py; upstream windowing script public (data/qick_data/generate_window.py). Caveat in notes: the board-side acquisition scripts are not published."
+  splits_defined:
+    description: "A canonical, non-overlapping train/validation/test split is provided."
+    met: true
+    evidence: "qrbench.data.SPLITS: train 855,000 / val 45,000 / test 100,000; verified disjoint and duplicate-free by hashing every trace (docs/VALIDATION.md section 1)."
+
+performance_metrics:
+  definition_level: 3
+  definition_evidence: "README section 3 and qrbench/score.py: exact formulas for F, its s.e., P(g|g), P(e|e), min block F, F_s; edge cases (missing/duplicate/invalid labels are errors, single-state blocks skipped, constant classifier = 0.5) unit-tested in tests/test_score.py; hardware metrics defined by source file and field (hw.py); the upstream definition conflict is resolved and documented (docs/VALIDATION.md section 2)."
+  quality_level: 1
+  quality_evidence: "Fidelity plus per-state errors and firmware latency/resources capture discrimination quality and FPGA cost. But the readout window length, which sets the dominant part of real readout latency (400 samples is about 1 us, vs about 30 ns of NN latency), is only self-reported (SUBMISSION.md), not measured or ranked. Hardware latency covers the NN core only. And the test split cannot separate current entries (all within 1 s.e., docs/VALIDATION.md section 5). Partial capture."
+
+reference_solution:
+  - id: publicly_available
+    description: "A reference solution is publicly available."
+    met: false
+    evidence: "The reference checkpoint was never committed upstream (final/checkpoints is local only); it is in weights/mlp_ternary.h5 of this package, which is not yet public. Architecture and training notebook are public upstream."
+  - id: well_documented
+    description: "The provided reference solution is well documented."
+    met: true
+    evidence: "reference_solution/README.md: per-model table (code, upstream, weights sha256, input, architecture, fixed-point precisions, params, training recipe, decision rule, cost)."
+  - id: requirements_listed
+    description: "All hardware and/or software requirements to run the reference solution are listed."
+    met: true
+    evidence: "README section 4 'Requirements': CPU/RAM/disk, Python/TF/QKeras, hls4ml fork + g++, Vivado 2020.1 with RFSoC Gen3 devices and xczu49dr license; exact pins in requirements.txt."
+  - id: metrics_evaluated
+    description: "All metrics defined as part of the benchmark are evaluated as part of the reference solution."
+    met: false
+    evidence: "All software-track metrics are evaluated (reference_results/). The hardware-track metrics (latency, II, LUT/FF/DSP/BRAM) are not, because Vivado 2020.1 here lacks xczu49dr (docs/VALIDATION.md section 6)."
+  - id: baseline_open
+    description: "The baseline solution/model is openly available for study (architecture, hyperparameters, and training code if a neural network)."
+    met: true
+    evidence: "Architecture, hyperparameters and training code: src/qrbench/models/mlp_ternary.py and train.py (reproduce the checkpoint bit-identically), also public upstream in final/train.ipynb; classical baselines fully specified in models/classical.py."
+
+documentation:
+  - id: task_explained
+    description: "The task is explained and well documented."
+    met: true
+    evidence: "README sections 1-2, data/SCHEMA.md, SUBMISSION.md."
+  - id: background_explained
+    description: "The task and benchmark background (scientific and otherwise) is clearly explained."
+    met: true
+    evidence: "README section 1 'Background' (dispersive transmon readout, QICK/RFSoC, feedback latency); data/SCHEMA.md on preparation labels, T1 decay and thermal population."
+  - id: motivation_explained
+    description: "The motivation for the benchmark is clearly explained."
+    met: true
+    evidence: "README section 5 'Motivation' (incomparable fidelity conventions, latency budget, three audiences)."
+  - id: evaluation_explained
+    description: "The evaluation criteria are clearly explained."
+    met: true
+    evidence: "README section 3 (metric table, ranking, Pareto hardware track, validity), SUBMISSION.md, 'How to read this' in section 4."
+  - id: paper_exists
+    description: "An academic paper about the benchmark exists."
+    met: true
+    evidence: "Di Guglielmo et al., IEEE Trans. Quantum Eng. 6:1-10 (2025), doi:10.1109/TQE.2025.3604712, publishes the dataset, task, reference model and its firmware. It is not a paper about this benchmark package's metric/split definitions, which are documented here."
+
+motifs:
+  scientific_motifs: ["Computational Science & AI"]
+  ai_ml_motif: "Classification"
+  computing_motifs: ["Latency Bound"]

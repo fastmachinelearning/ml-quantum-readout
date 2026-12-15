@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.mypy_cache/
+# local data, downloaded weights, run outputs, logs (paths come from QR_* env vars)
+work/
+# hls4ml / Vivado project outputs
+*_prj/
+*.jou
+*.log

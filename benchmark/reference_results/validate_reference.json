@@ -1,0 +1,101 @@
+{
+  "identity": {
+    "sha256_ok": true,
+    "loads_into_architecture": true
+  },
+  "reference_test": {
+    "fidelity": 0.9599899999999999,
+    "fidelity_se": 0.000618567278475026,
+    "p_gg": 0.9721,
+    "p_ee": 0.94788,
+    "separation_fidelity": 0.9199799999999998,
+    "accuracy": 0.95999,
+    "n_g": 50000,
+    "n_e": 50000
+  },
+  "float_vs_firmware": {
+    "n": 100000,
+    "label_disagreements": 121,
+    "disagreements_correct_firmware": 72,
+    "disagreements_correct_float": 49,
+    "max_abs_logit_diff": 1036908.3989944458,
+    "median_abs_logit_diff": 377991.0249273777,
+    "median_abs_float_logit": 3.4646795988082886,
+    "max_abs_float_logit_at_disagreement": 11.174652099609375
+  },
+  "training_reproduction": {
+    "seeds": {
+      "1": {
+        "test": {
+          "fidelity": 0.9601200000000001,
+          "fidelity_se": 0.0006174811381734665,
+          "p_gg": 0.97282,
+          "p_ee": 0.94742,
+          "separation_fidelity": 0.9202400000000002,
+          "accuracy": 0.96012,
+          "n_g": 50000,
+          "n_e": 50000
+        },
+        "epochs_run": 35,
+        "best_val_loss": 0.17680326104164124,
+        "sha256": "32aa411419ea23745a2ef9dfc18534d8be3a4ac90779a31a763708eaf4f7b6dd",
+        "seconds": 75.34231693902984
+      },
+      "2": {
+        "test": {
+          "fidelity": 0.95977,
+          "fidelity_se": 0.0006201534052151933,
+          "p_gg": 0.97212,
+          "p_ee": 0.94742,
+          "separation_fidelity": 0.91954,
+          "accuracy": 0.95977,
+          "n_g": 50000,
+          "n_e": 50000
+        },
+        "epochs_run": 29,
+        "best_val_loss": 0.17630428075790405,
+        "sha256": "12e3d16ba49916d74ec8a32f3ab06166dc9fd9f1202caca0f3a17b71bc494ca7",
+        "seconds": 64.8087253998965
+      },
+      "32": {
+        "test": {
+          "fidelity": 0.9599899999999999,
+          "fidelity_se": 0.000618567278475026,
+          "p_gg": 0.9721,
+          "p_ee": 0.94788,
+          "separation_fidelity": 0.9199799999999998,
+          "accuracy": 0.95999,
+          "n_g": 50000,
+          "n_e": 50000
+        },
+        "epochs_run": 15,
+        "best_val_loss": 0.1770073026418686,
+        "sha256": "389810c5b3dbb8f0870d653edd0bac0298c96629be5b4b15b08e3cd1c636ef43",
+        "seconds": 37.238138179061934
+      }
+    },
+    "mean_fidelity": 0.95996,
+    "std_fidelity": 0.00017691806012956452,
+    "reference_fidelity": 0.9599899999999999
+  },
+  "upstream_history": {
+    "epochs_run": 15,
+    "best_val_loss": 0.1770073026418686,
+    "final_val_accuracy": 0.9584888815879822,
+    "seed32_first_epochs_val_loss": [
+      0.18096,
+      0.17702,
+      0.1783,
+      0.17759,
+      0.17701
+    ],
+    "upstream_first_epochs_val_loss": [
+      0.18096,
+      0.17702,
+      0.1783,
+      0.17759,
+      0.17701
+    ],
+    "max_abs_val_loss_diff_common_epochs": 0.0
+  }
+}

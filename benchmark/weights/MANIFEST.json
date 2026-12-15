@@ -1,0 +1,27 @@
+{
+  "source": "fastmachinelearning/ml-quantum-readout final/checkpoints (not published upstream); committed in this repository",
+  "source_commit": "2c7efad (upstream ml-quantum-readout HEAD, 2024-12-16)",
+  "files": {
+    "mlp_ternary.h5": {
+      "role": "reference",
+      "url": "weights/mlp_ternary.h5",
+      "sha256": "389810c5b3dbb8f0870d653edd0bac0298c96629be5b4b15b08e3cd1c636ef43",
+      "bytes": 30032,
+      "model": "QKeras Sequential 800->QDense(4, ternary)->BatchNorm->QDense(1, ternary, sigmoid) (qrbench.models.mlp_ternary.build); input = time samples [100,500) I/Q interleaved, raw ADC counts; trained on the preparation label y of 0528_y_train_0_770.npy (Adam 1e-3, BCE, batch 256, <=50 epochs, EarlyStopping(val_loss, 10, restore best), validation_split 0.05, seed 32); Keras save_weights() h5, identical to upstream final/checkpoints/qkeras_model_best.h5 and qkeras_ckp_model_best.h5"
+    },
+    "boxcar_threshold.json": {
+      "role": "baseline",
+      "url": "weights/boxcar_threshold.json",
+      "sha256": "45a1c4963076e547ccd5dee22209e18f65c6218b7a8085d93b04c757f2a15cf6",
+      "bytes": 205,
+      "model": "classical baseline parameters (mean |g> IQ point, g->e direction, threshold), fitted on the train split by python -m qrbench.train --model boxcar_threshold"
+    },
+    "matched_filter.json": {
+      "role": "baseline",
+      "url": "weights/matched_filter.json",
+      "sha256": "b0cb228a71304bf23d0af6eb3581c04f83a60fc59e90bdf818a1e36370f8bba2",
+      "bytes": 19346,
+      "model": "classical baseline parameters (800 matched-filter weights, threshold), fitted on the train split by python -m qrbench.train --model matched_filter"
+    }
+  }
+}

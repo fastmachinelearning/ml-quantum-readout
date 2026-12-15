@@ -1,0 +1,71 @@
+{
+  "coverage": {
+    "n_truth": 45000,
+    "n_scored": 45000,
+    "n_truth_without_prediction": 0,
+    "n_predictions_without_truth": 0
+  },
+  "groups": {
+    "all": {
+      "fidelity": 0.9598450000000001,
+      "fidelity_se": 0.0009050620712139029,
+      "p_gg": 0.97765,
+      "p_ee": 0.94204,
+      "separation_fidelity": 0.9196900000000001,
+      "accuracy": 0.9578666666666666,
+      "n_g": 20000,
+      "n_e": 25000,
+      "min_block_fidelity": 0.9577
+    },
+    "train-b85": {
+      "fidelity": NaN,
+      "fidelity_se": NaN,
+      "p_gg": NaN,
+      "p_ee": 0.9454,
+      "separation_fidelity": NaN,
+      "accuracy": 0.9454,
+      "n_g": 0,
+      "n_e": 5000
+    },
+    "train-b86": {
+      "fidelity": 0.9581,
+      "fidelity_se": 0.001994672404180696,
+      "p_gg": 0.977,
+      "p_ee": 0.9392,
+      "separation_fidelity": 0.9161999999999999,
+      "accuracy": 0.9581,
+      "n_g": 5000,
+      "n_e": 5000
+    },
+    "train-b87": {
+      "fidelity": 0.9596,
+      "fidelity_se": 0.001961428051191274,
+      "p_gg": 0.9768,
+      "p_ee": 0.9424,
+      "separation_fidelity": 0.9192,
+      "accuracy": 0.9596,
+      "n_g": 5000,
+      "n_e": 5000
+    },
+    "train-b88": {
+      "fidelity": 0.9623,
+      "fidelity_se": 0.0018970055350472745,
+      "p_gg": 0.9794,
+      "p_ee": 0.9452,
+      "separation_fidelity": 0.9246000000000001,
+      "accuracy": 0.9623,
+      "n_g": 5000,
+      "n_e": 5000
+    },
+    "train-b89": {
+      "fidelity": 0.9577,
+      "fidelity_se": 0.0020030631542714773,
+      "p_gg": 0.9774,
+      "p_ee": 0.938,
+      "separation_fidelity": 0.9154,
+      "accuracy": 0.9577,
+      "n_g": 5000,
+      "n_e": 5000
+    }
+  }
+}

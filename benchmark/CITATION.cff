@@ -1,0 +1,63 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, please cite the paper in preferred-citation and the dataset (doi:10.5281/zenodo.14427490)."
+title: "ML qubit readout benchmark (qrbench)"
+abstract: "Benchmark package for single-shot superconducting-qubit state discrimination from raw QICK/ZCU216 ADC traces: dataset access and canonical splits, fidelity metrics, reference QKeras/hls4ml model and classical baselines, and an FPGA hardware track."
+authors:
+  - family-names: "Campos"
+    given-names: "Javier"
+# repository-code: add the public URL once this package is pushed (not yet public, 2026-12-05)
+license: Apache-2.0
+version: "1.0.0"
+date-released: "2026-12-05"
+references:
+  - type: dataset
+    title: 'Data for "End-to-end workflow for machine learning-based qubit readout with QICK and hls4ml"'
+    authors:
+      - family-names: "Du"
+        given-names: "Botao"
+    doi: "10.5281/zenodo.14427490"
+    year: 2024
+    license: CC-BY-4.0
+preferred-citation:
+  type: article
+  title: "End-to-End Workflow for Machine-Learning-Based Qubit Readout With QICK and hls4ml"
+  authors:
+    - family-names: "Di Guglielmo"
+      given-names: "Giuseppe"
+    - family-names: "Du"
+      given-names: "Botao"
+    - family-names: "Campos"
+      given-names: "Javier"
+    - family-names: "Boltasseva"
+      given-names: "Alexandra"
+    - family-names: "Dixit"
+      given-names: "Akash"
+    - family-names: "Fahim"
+      given-names: "Farah"
+    - family-names: "Kudyshev"
+      given-names: "Zhaxylyk"
+    - family-names: "Lopez"
+      given-names: "Santiago"
+    - family-names: "Ma"
+      given-names: "Ruichao"
+    - family-names: "Perdue"
+      given-names: "Gabriel N."
+    - family-names: "Tran"
+      given-names: "Nhan"
+    - family-names: "Yesilyurt"
+      given-names: "Omer"
+    - family-names: "Bowring"
+      given-names: "Daniel"
+  journal: "IEEE Transactions on Quantum Engineering"
+  volume: 6
+  start: 1
+  end: 10
+  year: 2025
+  doi: "10.1109/TQE.2025.3604712"
+  url: "https://doi.org/10.1109/TQE.2025.3604712"
+  identifiers:
+    - type: doi
+      value: "10.1109/TQE.2025.3604712"
+    - type: other
+      value: "arXiv:2501.14663"
+      description: "arXiv preprint"
